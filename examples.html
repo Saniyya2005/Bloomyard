@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></head>
+
+
+</head>
+<body>
+<div class="head">
+<h1>Bloomyard.in</h1>
+</div>
+ <div class="menu-bar">
+<ul>
+<li class="box"><a href="home.html">Home</a></li>
+<li><a href="examples.html">Products</a></li>
+<li><a href="gall.html">Gallery</a></li>
+<li><a href="abinunew.html">Contact</a></li>
+<ul>
+<div class="icons">
+        <div class="shopping" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+          <div class="wishlist-icon" onclick="toggleWishlist()">
+            <i class="fas fa-heart"></i>
+        </div>
+        <input type="text" id="searchInput" class="search-box" onkeyup="filterItems()" placeholder="Search for items..">
+    </div>
+        <div class="cart" id="cartContainer">
+            <h2>My Cart</h2>
+            <ul id="cart"></ul>
+            <h2 id="totalAmount"><h2>
+
+            <div class="checkout">
+                <div class="closeshopping" onclick="toggleCart()">Close </div>
+                <div onclick="buyItems()">Buy Now</div>
+            </div>
+        </div>
+        <div class="wishlist" id="wishlistContainer">
+            <h2>My Wishlist</h2>
+            <ul id="wishlist"></ul>
+            <div class="checkout">
+                <div class="closeshopping" onclick="toggleWishlist()">Close</div>
+                <div onclick="clearWishlist()">Clear Wishlist</div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<div class="body">
+<div class="text">
+<h1> products</h1>
+</div>
+</div>
+<div class="main">
+
+<ul id="itemList" class="item-list"></ul>
+<div class="wishlist">
+            <h2>Wishlist</h2>
+            <ul id="wishlist"></ul>
+        </div>
+
+        <div class="cart">
+            <h2>Cart</h2>
+            <ul id="cart"></ul>
+            <button onclick="buyItems()">Buy</button>
+        </div>
+
+        <div id="detailsContainer" class="details-container"></div>
+    </div>
+</div>
+    
+</body>
+</html><style>
+
+body {
+    background-color: #E6E6FA;
+    background-size: cover;
+    background-position: center;
+}
+.head h1 {
+    background-color: #E6E6FA;
+    color: #a0639f;
+    padding: 10px 0;
+    text-align: center;
+    font-family: pristina;
+    font-size: 35px;
+    margin-bottom: 2px;
+    margin-top: -10px;
+}
+.text{
+   background-color: #E6E6FA;
+    color: #a0639f;
+    padding: 10px 0;
+    text-align: center;
+    font-family: pristina;
+    font-size: 25px
+}
+.menu-bar {
+    background: #a0639f;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu-bar ul {
+    display: inline-flex;
+    list-style: none;
+    color: #E6E6FA;
+    font-size: 19px;
+    margin-top: -8px;
+}
+
+.menu-bar ul li {
+    width: 98px;   
+    margin: 15px;
+    padding: -15px;
+    margin-left: 70px;
+    margin-top: 25px;
+    display: flex;
+}
+
+.menu-bar ul li a {
+    text-decoration: none;
+    color: #E6E6FA;
+    margin-left: -100px;
+    margin-top: 8px;
+}
+
+
+.icons {
+    list-style: none;
+    color: #E6E6FA;
+}
+.icons  {
+  width: 0px;
+}
+.shopping {
+   color: #E6E6FA;
+}
+.search-box{
+font-size:13px;
+border-radius:5px 0px 0px 5px;
+padding: 5px;
+margin-top: 5px;
+margin-left: 60px;
+background-color: #E6E6FA;
+border-color: #E6E6FA;
+
+}
+
+   .cart, .wishlist {
+            position: fixed;
+            top: 0;
+            left: 100%;
+            width:300px;
+            height: 70vh;
+           
+            background-color: #a0639f;
+            transition: 0.5s;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            
+        }
+        .cart ul, .wishlist ul {
+            list-style: none;
+           padding-left: 10px;
+            text-align: left;
+            width: 200px;
+          }
+     
+        .cart h2, .wishlist h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #a0639f;
+        }
+        .cart .checkout, .wishlist .checkout {
+            
+            width: 100%;
+            bottom: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            font-size: 20px;
+           
+        }
+        
+        .cart .checkout div, .wishlist .checkout div {
+            background-color: #E6E6FA;
+            height: 50px;
+            text-align: center;
+            justify-content: center;
+            cursor: pointer;
+            display: flex;
+            font-weight: bold;
+            width: 100%;
+            color: #a0639f;
+            align-items: center;
+            border-radius: 25px;
+           
+        }
+        .cart .checkout div:nth-child(2), .wishlist .checkout div:nth-child(2) {
+            background-color: #a0639f;
+            color: #E6E6FA;
+        }
+        .cart.active, .wishlist.active {
+            left: calc(100% - 350px);
+        }
+        .cart ul li, .wishlist ul li {
+            border-bottom: 1px solid #ddd;
+            color: #a0639f;
+                      
+        }
+        .cart ul li:last-child, .wishlist ul li:last-child {
+            border-bottom: none;
+        }
+        .shopping {
+            cursor: pointer;
+            font-size: 20px;
+            color: #E6E6FA;
+            position: Relative;
+            top: 30px;
+            margin-top: 10px;
+            margin-left: -100px;
+        }
+        .wishlist-icon {
+            cursor: pointer;
+            font-size: 20px;
+            color: #E6E6FA;
+            position: Relative;
+            top: 30px;
+            margin-top: -23px;
+        }
+        
+        
+        .item-list {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            padding:10px;
+            margin-left: 20px;  
+         align-items: center;
+        }
+        .item {
+            border: 1px solid #ddd;
+            margin: 20px;
+            padding:20px;
+            width: 200px;
+            text-align: center;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(229, 228, 229, 0.321);  
+            color: #a0639f;
+            transition: transform 0.2s;
+            line-height:2px;
+            text-align:left;
+        }
+        .item:hover {
+            transform: scale(1.05);
+        }
+        .item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .item button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: #a0639f;
+            color: #E6E6FA;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .item button:hover {
+            background-color: #E6E6FA;
+            color: #a0639f;
+            
+        }
+        .wishlist, .cart {
+            margin-top: 20px;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .wishlist ul, .cart ul {  list-style: none;
+            padding: 0px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            text-align:left;
+            
+        }
+          
+        .wishlist h2, .cart h2 {
+            margin-top: 0;
+        }
+        .wishlist ul li, .cart ul li {
+           width: 300px;
+           height: 50px;
+           margin-left: 10px;
+           border-bottom: 1px solid #ddd;
+            
+        }
+        .wishlist ul li:last-child, .cart ul li:last-child {
+            border-bottom: none;
+        }
+        .details-container {
+            
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 400px;
+            height: 500px;
+            z-index: 100;
+            align-items: center;
+            color: #a0639f;
+            background-color: #E6E6FA;        
+            overflow-y: scroll;    
+            overflow-x: hidden;         
+            border: 1px solid #ccc;
+                }
+        .details-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .details-container button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: #a0639f;
+            color: #E6E6FA;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+     }
+     .details-container button:hover{
+       background-color: #E6E6FA;
+       color: #a0639f;
+     }
+   
+.remove-button {
+    
+    color:   #a0639f;            
+    border: none;             
+     height: 20px;  
+     
+    font-size: 10px;        
+    border-radius: 5px;      
+    cursor: pointer;      
+    margin-left: 10px;   
+    background-color: white;
+    margin-top: 5px;
+    
+}
+
+
+     
+     
+     
+     
+     </style><script>
+
+const items = [
+    { id: 1, name: 'Hamper', price: 200, image: 'hamper.png', descriptions: ['Discover our exquisite hampers, thoughtfully curated for perfect gifting on any occasion', 'Width:25cm'], reviews: ['Cute Hamper Set!', 'Versatile and thoughtful, this hamper offers a curated selection of treats perfect for any occasion.'], rate: 3 },
+    { id: 2, name: 'Flower bouquet', price: 350, image: 'bouquets.png', descriptions: ['Elegant and thoughtfully arranged bouquets perfect for gifting on any special occasion.'], reviews: ['Stunning floral arrangements that convey heartfelt emotions and add a touch of natural beauty to any occasion.'], rate: 5 },
+    { id: 3, name: 'Mini polaroids', price: 12, image: 'pic.png', descriptions: ['A set of 12 polaroids which can be an additional cute gift holding special memories', 'After placing the order send your photos through bloomyard@gmail.com'], reviews: ['Lovely set of Polaroids!'], rate: 2 },
+    { id: 4, name: 'Magazines', price: 450, image: 'magazine.png', descriptions: ['Discover the perfect magazine gift that keeps on giving, with engaging content tailored to every interest.', 'After placing the order send your photos through bloomyard@gmail.com'], reviews: ['An exceptional magazine that the perfect gift for people who hold memories close to their heart!'], rate: 3 },
+    { id: 5, name: 'Calendars', price: 700, image: 'calendar.png', descriptions: ['Stay organized and never miss an event with our user-friendly, customizable calendar tool.', 'After placing the order send your photos through bloomyard@gmail.com'], reviews: ['Unique, handcrafted calendar adds personal charm to timekeeping.'], rate: 7 },
+    { id: 6, name: 'Chocolate bouquets', price: 550, image: 'flower.png', descriptions: ['Decadent floral arrangement crafted from artisanal chocolates, blending sweetness with visual delight.'], reviews: ['Delectable chocolate bouquet combines edible art with sweet indulgence.'], rate: 4 },
+    { id: 7, name: 'Premium polaroids', price: 14, image: 'polaroid2.png', descriptions: ['Set of premium polaroid!', 'After placing the order send your photos through bloomyard@gmail.com'], reviews: ['Cute!'], rate: 8 },
+    { id: 8, name: 'Vintage letters', price: 30, image: 'letter.png', descriptions: ['Handcrafted, aged-paper letter with wax seal and calligraphy, evoking nostalgic charm.'], reviews: ['Charming handcrafted nostalgia, perfect for sentimental souls.'], rate: 3 },
+    { id: 9, name: 'Photo frames', price: 150, image: 'frame.png', descriptions: ['Rustic wooden photo frame, handcrafted with love and attention to detail.', 'After placing the order send your photos through bloomyard@gmail.com'], reviews: ['Rustic charm meets personal touch in this handcrafted photo frame, perfect for cherished memories.'], rate: 3 }
+];
+
+let wishlist = [];
+let cart = [];
+
+function filterItems() {
+    const searchInput = document.getElementById('searchInput');
+    const filter = searchInput.value.toLowerCase();
+    const itemList = document.getElementById('itemList');
+
+    itemList.innerHTML = '';
+
+    items.forEach(item => {
+        if (item.name.toLowerCase().includes(filter)) {
+            const li = document.createElement('li');
+            li.className = 'item';
+            li.innerHTML = `
+                <img src="${item.image}" alt="${item.name}"> 
+                <h3>${item.name}</h3>
+                <h4>₹${item.price}</h4>
+                <span><i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i></span>
+                <h4>(${item.rate})</h4>                       
+                <button onclick="showDetails(${item.id})">View Details</button>
+            `;
+            itemList.appendChild(li);
+        }
+    });
+}
+
+function addToCart(itemId) {
+    const item = items.find(item => item.id === itemId);
+    cart.push(item);
+    updateCart();
+    localStorage.setItem('cart', JSON.stringify(cart)); // Save cart to localStorage
+}
+
+function addToWishlist(itemId) {
+    const item = items.find(item => item.id === itemId);
+    if (!wishlist.some(w => w.id === item.id)) {
+        wishlist.push(item);
+        updateWishlist();
+        localStorage.setItem('wishlist', JSON.stringify(wishlist)); // Save wishlist to localStorage
+    }
+}
+
+function showDetails(itemId) {
+    const item = items.find(item => item.id === itemId);
+    const detailsContainer = document.getElementById('detailsContainer');
+    detailsContainer.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h2>${item.name}</h2>
+        <h3>Descriptions</h3>
+        <ul>
+            ${item.descriptions.map(description => `<li>${description}</li>`).join('')}
+        </ul>
+        <p><big><b>Price: ₹${item.price}</b></big></p>
+        <button onclick="addToCart(${item.id})">Add to Cart</button>
+        <button onclick="buyNow(${item.id})">Buy Now</button>
+        <button onclick="closeDetails()">Close</button>
+        <button onclick="addToWishlist(${item.id})"><li class="fas fa-heart"></li></button>
+        <h4>Reviews</h4>
+        <ul>
+            ${item.reviews.map(review => `<li>${review}</li>`).join('')}
+        </ul>
+    `;
+    detailsContainer.style.display = 'block';
+}
+
+function closeDetails() {
+    const detailsContainer = document.getElementById('detailsContainer');
+    detailsContainer.style.display = 'none';
+}
+
+function updateCart() {
+    const cartList = document.getElementById('cart');
+    const homeCartList = document.getElementById('homeCart'); // Assuming this is the element on the home page
+    if (cartList) cartList.innerHTML = ''; // Clear the current cart contents
+    if (homeCartList) homeCartList.innerHTML = ''; // Clear the home page cart contents
+
+    let totalAmount = 0; // Initialize the total amount
+
+    // Group items by name and calculate quantities
+    const groupedCart = cart.reduce((acc, item) => {
+        if (acc[item.id]) {
+            acc[item.id].quantity += 1;
+        } else {
+            acc[item.id] = { ...item, quantity: 1 };
+        }
+        return acc;
+    }, {});
+
+    // Loop through the grouped items and display them
+    Object.values(groupedCart).forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} *${item.quantity} - ₹${item.price * item.quantity}`;
+
+        // Update the total amount
+        totalAmount += item.price * item.quantity;
+
+        // Create the Remove button and add a class
+        const removeButton = document.createElement('button');
+        removeButton.textContent = 'Remove';
+        removeButton.className = 'remove-button';
+        removeButton.addEventListener('click', () => {
+            removeOneItem(item.id);
+        });
+
+        // Append the button to the list item
+        li.appendChild(removeButton);
+
+        // Append the list item to the cart list
+        if (cartList) cartList.appendChild(li);
+        if (homeCartList) homeCartList.appendChild(li.cloneNode(true)); // Update home page cart as well
+    });
+
+    // Display the total amount
+    const totalAmountDisplay = document.getElementById('totalAmount');
+    if (totalAmountDisplay) {
+        totalAmountDisplay.textContent = `Total: ₹${totalAmount}`;
+    }
+
+    // Update home page total amount if applicable
+    const homeTotalAmountDisplay = document.getElementById('homeTotalAmount');
+    if (homeTotalAmountDisplay) {
+        homeTotalAmountDisplay.textContent = `Total: ₹${totalAmount}`;
+    }
+
+    // Save cart data to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function removeOneItem(itemId) {
+    // Find the first item in the cart with the matching id and remove it
+    const itemIndex = cart.findIndex(item => item.id === itemId);
+    if (itemIndex > -1) {
+        cart.splice(itemIndex, 1); // Remove the item from the cart
+    }
+    updateCart(); // Re-render the cart after removing the item
+    localStorage.setItem('cart', JSON.stringify(cart)); // Update localStorage
+}
+function updateWishlist() {
+    const wishlistList = document.getElementById('wishlist');
+    const homeWishlistList = document.getElementById('homeWishlist'); // Assuming this is the element on the home page
+    if (wishlistList) wishlistList.innerHTML = ''; // Clear the current wishlist contents
+    if (homeWishlistList) homeWishlistList.innerHTML = ''; // Clear the home page wishlist contents
+
+    wishlist.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} - ₹${item.price}`;
+
+        // Create the Remove button and add a class
+        const removeButton = document.createElement('button');
+        removeButton.textContent = 'Remove';
+        removeButton.className = 'remove-button'; // Add this line
+        removeButton.addEventListener('click', () => {
+            removeFromWishlist(item.id);
+        });
+
+        // Append the button to the list item
+        li.appendChild(removeButton);
+
+        // Append the list item to the wishlist list
+        if (wishlistList) wishlistList.appendChild(li);
+        if (homeWishlistList) homeWishlistList.appendChild(li.cloneNode(true)); // Update home page wishlist as well
+    });
+}
+
+function removeFromWishlist(itemId) {
+    wishlist = wishlist.filter(item => item.id !== itemId);
+    saveWishlistToLocalStorage();
+    updateWishlist();
+}
+function saveWishlistToLocalStorage() {
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+}
+function loadWishlistFromLocalStorage() {
+    const savedWishlist = localStorage.getItem('wishlist');
+    if (savedWishlist) {
+        wishlist = JSON.parse(savedWishlist);
+    } else {
+        wishlist = [];
+    }
+}
+document.addEventListener('DOMContentLoaded', () => {
+    loadWishlistFromLocalStorage();
+    updateWishlist();
+});
+function saveWishlistToLocalStorage() {
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+}
+function loadWishlistFromLocalStorage() {
+    const savedWishlist = localStorage.getItem('wishlist');
+    if (savedWishlist) {
+        wishlist = JSON.parse(savedWishlist);
+    } else {
+        wishlist = [];
+    }
+}
+document.addEventListener('DOMContentLoaded', () => {
+    loadWishlistFromLocalStorage();
+    updateWishlist();
+});
+
+
+function toggleWishlist() {
+    const wishlistContainer = document.getElementById('wishlistContainer');
+    wishlistContainer.classList.toggle('active');
+}
+
+function clearWishlist() {
+    wishlist = [];
+    updateWishlist();
+}
+
+function buyItems() {
+    if (cart.length > 0) {
+        alert('Thank you for your purchase!');
+        cart = [];
+        updateCart();
+    } else {
+        alert('Your cart is empty!');
+    }
+}
+
+function buyNow(itemId) {
+    const item = items.find(item => item.id === itemId);
+    alert(`Thank you for purchasing ${item.name}!`);
+    closeDetails();
+}
+
+function toggleCart() {
+    const cartContainer = document.getElementById('cartContainer');
+    cartContainer.classList.toggle('active');
+}
+
+window.onload = function() {
+    // Load cart and wishlist from localStorage
+    const storedCart = localStorage.getItem('cart');
+    if (storedCart) {
+        cart = JSON.parse(storedCart);
+    }
+    const storedWishlist = localStorage.getItem('wishlist');
+    if (storedWishlist) {
+        wishlist = JSON.parse(storedWishlist);
+    }
+    updateCart();
+    updateWishlist();
+    filterItems(); // Assuming this function displays your products on the product page
+};
+
+     </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+    /* Basic styling for form */
+    body {
+        font-family: 'Laviossa regular';
+        background: #E6E6FA;
+       
+        line-height: 1.6;
+       padding: 0%;
+        margin: 0;
+    }
+    .container {
+            width: 50%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+        }
+    header {
+            background: #E6E6FA;
+            color: #a0639f;
+            padding-top: 30px;
+            min-height: 30px;
+            margin-top: -40px;
+            
+        }
+        header h2 {
+
+            margin: 0;
+            text-align: center;
+            font-family: pristina;
+            font-size: 40px;
+            margin-bottom: -10px;
+            margin-right: 20px;
+        }
+        .contact-form {
+            background: #E6E6FA;
+            padding: 20px;
+            margin-top: -40px;
+            border-radius: 5px; 
+            font-size: 19px;
+             color: #a0639f;
+            
+        }
+    
+    .form-group {
+        margin-bottom: 20px;
+        margin-left: 100px;
+    }
+    .form-group label {
+        
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group textarea {
+        width: 70%;
+        padding: 5px;
+       
+        border: #E6E6FA 1px solid ;
+        border-radius: 5px;
+        
+    }
+    .form-group textarea {
+            height: 80px;
+        }
+    .form-group input[type="submit"] {
+        background-color: #a0639f;
+        color: #E6E6FA;
+        border: none;
+        cursor: pointer;
+    }
+    .form-group input[type="submit"]:hover {
+        background-color: white;
+        color: #a0639f;
+    }
+    /* Popup styling */
+    .popup {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        color: white;
+        background: #E6E6FA;
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .popup-content {
+        
+            margin-top: 50px;
+            padding: 20px;
+            background: white;
+            color: black;
+          
+          
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .popup-content button{
+            background-color: #a0639f;
+            color: #E6E6FA;
+        }
+               
+h1 {
+  background-color: #E6E6FA;
+  color: #a0639f;
+  padding: 10px 0;
+  text-align: center;
+  font-family: pristina;
+  font-size: 35px;
+ 
+}
+
+.menu-bar {
+  background: #a0639f;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-top: -30px;
+}
+
+.menu-bar ul {
+  display: inline-flex;
+  list-style: none;
+  color: #E6E6FA;
+  font-size: 19px;
+  margin-top: -28px;
+}
+
+.menu-bar ul li {
+    width: 98px;   
+    margin: 15px;
+    padding: -15px;
+    margin-left: 70px;
+    margin-top: 35px;
+    display: flex;
+}
+
+.menu-bar ul li a {
+    text-decoration: none;
+    color: #E6E6FA;
+    margin-left: -10px;
+    margin-top: 18px;
+}
+
+</style>
+</head>
+<body>
+    <h1>Bloomyard.in</h1>
+ <div class="menu-bar">
+<ul>
+<li class="box"><a href="home.html">Home</a></li>
+<li><a href="examples.html">Products</a></li>
+<li><a href="gall.html">Gallery</a></li>
+<li><a href="abinunew.html">Contact</a></li>
+
+</ul>
+</div>
+</div>
+
+<header>
+<div class="container">
+    <h2>Contact Us</h2>
+</header>
+<div class="container">
+    <form id="contactForm">
+        <div class="contact-form">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+            
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <input type="submit" value="Submit">
+        </div>
+    </form>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <p>Thank you for contacting Us</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+</div>
+
+<script>
+    // Function to show popup
+    function showPopup() {
+        var popup = document.getElementById('popup');
+        popup.style.display = 'flex';
+    }
+
+    // Function to close popup
+    function closePopup() {
+        var popup = document.getElementById('popup');
+        popup.style.display = 'none';
+    }
+
+    // Form submission handling
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        // You can add further validation here if needed
+        showPopup();
+        // Optional: Reset the form after submission
+        // this.reset();
+    });
+
+   
+
+ 
+
+
+
+</script>
+
+</body>
+</html>
